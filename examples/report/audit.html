@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split audit · FAIL</title><style>
+body{background:#f4f7f9;color:#152e42;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{margin:5vh auto;max-width:860px;padding:4vw}header{letter-spacing:.18em;font-weight:700}
+h1{font-size:2.3rem;margin:.5em 0 0}p,footer,small{color:#475e71}small{display:block}
+div{overflow:auto}table{width:100%;border-collapse:collapse;background:white;text-align:left}
+th,td{padding:1rem;border-bottom:1px solid #dfe7ef}thead{background:#15354a;color:white}
+b{border-radius:4px;font:700 .85rem/1.6 system-ui;padding:.25em .6em;vertical-align:middle}
+.FAIL{background:#ffe3dd;color:#9e291c}.PASS{background:#cff4e6;color:#115844}
+.WARN{background:#fff0bf;color:#754000}.SKIP{background:#e5ebf0;color:#485c6f}
+footer{font-size:.88rem;padding:1rem 0}
+</style>
+<main><header>LEAKGUARD / SPLIT</header>
+<h1>Split audit <b class="FAIL">FAIL</b></h1>
+<p>4 train · 2 validation · 6 of 6 checks run · exit 1</p>
+<div><table><thead><tr><th>Check</th><th>Result</th><th>Findings</th></tr></thead>
+<tbody><tr><th scope="row">Rows</th><td><b class="PASS">PASS</b></td><td>0 indices on both sides<small></small></td></tr><tr><th scope="row">Groups</th><td><b class="FAIL">FAIL</b></td><td>1 shared groups, 1 validation rows affected<small>Row IDs: 4</small></td></tr><tr><th scope="row">Time</th><td><b class="FAIL">FAIL</b></td><td>2 train windows violate gap 3 input units, 1 start at/after validation<small>Row IDs: 2, 3</small></td></tr><tr><th scope="row">Space</th><td><b class="FAIL">FAIL</b></td><td>2 train rows inside 0.5 km, nearest 0 km<small>Row IDs: 1, 2</small></td></tr><tr><th scope="row">Duplicates</th><td><b class="FAIL">FAIL</b></td><td>1 matching pairs (cosine, cutoff 0.999)<small>Train → validation: 1 → 4</small></td></tr><tr><th scope="row">Class balance</th><td><b class="WARN">WARN</b></td><td>Total variation 75.00%, limit 10.00%<small></small></td></tr></tbody></table></div>
+<footer>PASS covers only checks run. SKIP means untested. Inspect approximate matches before excluding data. Row IDs are zero-based.</footer></main></html>

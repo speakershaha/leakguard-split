@@ -1,0 +1,5 @@
+include README_CN.md CHANGELOG.md CITATION.cff
+recursive-include docs *.png *.html
+recursive-include examples *.csv *.py *.md *.json *.html
+recursive-include benchmarks *.py *.md *.data *.svg *.json
+recursive-include tests *.py *.cjs

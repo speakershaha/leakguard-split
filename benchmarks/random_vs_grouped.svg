@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img">
+<title>Random versus ID-disjoint five-fold validation on UCI Parkinsons</title>
+<rect width="720" height="392" rx="12" fill="#fafcfe"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#18364d">
+<text x="30" y="41" font-size="24" font-weight="bold">Does the same voice appear in training?</text>
+<text x="30" y="70" font-size="16">UCI Parkinsons · 195 recordings · 32 ID prefixes · 5 folds · scaled 1-NN</text>
+<text x="30" y="110" font-weight="bold">Accuracy</text><text x="686" y="110" text-anchor="end">Gap +20.00 pp</text>
+<text x="30" y="144">Random rows</text><rect x="166" y="126" width="432" height="22" fill="#e7edf2"/><rect x="166" y="126" width="407.63" height="22" fill="#b85327"/><text x="686" y="144" text-anchor="end">94.36%</text>
+<text x="30" y="180">Held-out IDs</text><rect x="166" y="162" width="432" height="22" fill="#e7edf2"/><rect x="166" y="162" width="321.23" height="22" fill="#08776e"/><text x="686" y="180" text-anchor="end">74.36%</text>
+<text x="30" y="246" font-weight="bold">Balanced accuracy</text><text x="686" y="246" text-anchor="end">Gap +30.10 pp</text>
+<text x="30" y="280">Random rows</text><rect x="166" y="262" width="432" height="22" fill="#e7edf2"/><rect x="166" y="262" width="403.71" height="22" fill="#b85327"/><text x="686" y="280" text-anchor="end">93.45%</text>
+<text x="30" y="316">Held-out IDs</text><rect x="166" y="298" width="432" height="22" fill="#e7edf2"/><rect x="166" y="298" width="273.67" height="22" fill="#08776e"/><text x="686" y="316" text-anchor="end">63.35%</text>
+<text x="30" y="369" font-size="15">Pooled out-of-fold predictions · Bars span 0–100% · pp = percentage points</text>
+</g></svg>

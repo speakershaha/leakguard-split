@@ -1,0 +1,95 @@
+{
+  "source": "https://doi.org/10.24432/C59C74",
+  "sha256": "a36116c2deac07895b79ce97a2f99a1b3720ac4892995ff5c3b9ccb397ed2bc5",
+  "rows": 195,
+  "features": 22,
+  "id_prefixes": 32,
+  "classes": [
+    48,
+    147
+  ],
+  "random": {
+    "accuracy": 0.9435897435897436,
+    "balanced_accuracy": 0.9345238095238095,
+    "exposed_rows": 195,
+    "folds": [
+      {
+        "train": 156,
+        "validation": 39,
+        "correct": 38,
+        "shared_groups": 23,
+        "exposed_rows": 39
+      },
+      {
+        "train": 156,
+        "validation": 39,
+        "correct": 37,
+        "shared_groups": 25,
+        "exposed_rows": 39
+      },
+      {
+        "train": 156,
+        "validation": 39,
+        "correct": 36,
+        "shared_groups": 22,
+        "exposed_rows": 39
+      },
+      {
+        "train": 156,
+        "validation": 39,
+        "correct": 37,
+        "shared_groups": 24,
+        "exposed_rows": 39
+      },
+      {
+        "train": 156,
+        "validation": 39,
+        "correct": 36,
+        "shared_groups": 22,
+        "exposed_rows": 39
+      }
+    ]
+  },
+  "grouped": {
+    "accuracy": 0.7435897435897436,
+    "balanced_accuracy": 0.6335034013605442,
+    "exposed_rows": 0,
+    "folds": [
+      {
+        "train": 158,
+        "validation": 37,
+        "correct": 30,
+        "shared_groups": 0,
+        "exposed_rows": 0
+      },
+      {
+        "train": 158,
+        "validation": 37,
+        "correct": 23,
+        "shared_groups": 0,
+        "exposed_rows": 0
+      },
+      {
+        "train": 158,
+        "validation": 37,
+        "correct": 27,
+        "shared_groups": 0,
+        "exposed_rows": 0
+      },
+      {
+        "train": 153,
+        "validation": 42,
+        "correct": 33,
+        "shared_groups": 0,
+        "exposed_rows": 0
+      },
+      {
+        "train": 153,
+        "validation": 42,
+        "correct": 32,
+        "shared_groups": 0,
+        "exposed_rows": 0
+      }
+    ]
+  }
+}

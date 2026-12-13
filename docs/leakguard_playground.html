@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leakguard · 数据切分实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3d;--muted:#506777;--border:#d5dfdf;--paper:#fff;--green:#086755;--red:#ae3624;--blue:#2854a3}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:1110px;margin:auto;padding:30px 22px 18px}
+header,section,.spread,.counts,.legend,.modes{display:flex;align-items:center;gap:14px}
+header,.spread{justify-content:space-between}
+header{font:700 13px monospace;letter-spacing:.13em}
+header b{color:var(--green)}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.25;margin:22px 0 6px;letter-spacing:-.025em}
+h2{font-size:16px;margin:0}
+p{margin:0;color:var(--muted)}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid var(--border);background:white;color:var(--ink);border-radius:9px;padding:10px 12px;font-weight:650}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #e79842;outline-offset:3px}
+#reset{padding:4px 14px;border-radius:99px}
+.modes{margin:24px 0 14px;gap:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.modes span{opacity:.7;font:13px monospace;margin-right:10px}
+section{align-items:stretch}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:20px}
+aside{width:292px;flex-shrink:0}
+article{min-width:0;flex:1}
+small,footer{color:var(--muted);font-size:13px}
+#verdict{font:800 22px monospace}
+.fail{color:var(--red)}
+.pass{color:var(--green)}
+.counts{background:#f3f6f5;border-radius:10px;padding:12px 8px;justify-content:space-around;text-align:center;margin:14px 0}
+.counts b{display:block;font:700 22px monospace}
+#checks div{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid #e6eceb}
+label{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-weight:600}
+output{font:700 15px monospace;color:var(--green)}
+input{accent-color:var(--green);width:100%;margin:10px 0 0}
+.legend{font-size:13px;gap:10px;flex-wrap:wrap}
+.legend b{font-size:16px}
+.legend span:nth-child(1){color:var(--green)}
+.legend span:nth-child(2){color:var(--blue)}
+.legend span:nth-child(3){color:#697685}
+.legend span:nth-child(4){color:var(--red)}
+#plot{display:block;width:100%;margin:12px auto 0}
+#hint{background:#edf5f3;padding:12px 14px;border-radius:8px;font-size:14px;color:#194b45}
+#detail{font-size:13px;margin:6px 0}
+footer{padding:14px 0}
+@media(max-width:840px){section{flex-direction:column}aside{width:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}.modes{grid-template-columns:1fr 1fr}.panel{padding:14px}main{padding:18px 12px}.spread{flex-wrap:wrap}}
+@media(max-width:520px){aside{display:block}button{font-size:13px;padding:9px 3px}.modes span{margin-right:4px}.legend{gap:6px}#plot{min-width:480px}.scroll{overflow:auto}header{font-size:11px}}
+</style>
+<main>
+<header><b>◫ LEAKGUARD / SPLIT</b> OFFLINE LAB · 0.2 <button id="reset">重置</button></header>
+<h1>验证集里，藏着多少老熟人？</h1>
+<p>8 个站点各拍 3 帧。试着逐层隔离实体、时间和空间，观察还能留下多少训练数据。</p>
+<nav class="modes" aria-label="切分策略">
+<button aria-pressed="true"><span>01</span>随机切分</button>
+<button aria-pressed="false"><span>02</span>按站点分组</button>
+<button aria-pressed="false"><span>03</span>+ 时间 Embargo</button>
+<button aria-pressed="false"><span>04</span>+ 空间隔离</button>
+</nav>
+<section>
+<article class="panel">
+<div class="spread"><h2>站点 × 拍摄时刻</h2>
+<div class="legend"><span>● 训练</span><span>◆ 验证</span><span>× 剔除</span><span>◎ 冲突</span></div></div>
+<div class="scroll">
+<svg id="plot" viewBox="0 0 680 388" role="img" aria-label="各站点的拍摄时间与空间位置，红圈标注存在冲突的训练帧"></svg>
+</div>
+<p id="detail"></p><p id="hint"></p>
+</article>
+<aside class="panel">
+<div aria-live="polite">
+<div class="spread"><h2>实时审计</h2><strong id="verdict"></strong></div>
+<div class="counts"><div><b id="tr"></b>训练</div><div><b id="va"></b>验证</div><div><b id="drop"></b>剔除</div></div>
+<div id="checks"></div>
+</div>
+<div>
+<label for="gap">时间间隔 <output id="gapText"></output></label>
+<input id="gap" type="range" min="0" max="12" value="2">
+<small>训练时刻 + 间隔必须早于首帧验证。橙色区内的训练帧违规。</small>
+<label for="radius">空间半径 <output id="radiusText"></output></label>
+<input id="radius" type="range" min="0" max="30" value="10">
+<small>到任一验证站的距离小于半径就违规。蓝色带表示隔离区。</small>
+</div>
+</aside>
+</section>
+<footer>离线合成样例 · 01 使用固定种子打散帧，02–04 固定留出 G、H。各策略均按右侧阈值审计，03 开始过滤时间，04 再过滤距离。假设各站点在赤道同一直线上，按公里标注。未检查内容重复或类别分布。</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const buttons = Array.from(document.querySelectorAll(".modes button"));
+const stations = [[3,1],[14,5],[23,7],[35,9],[53,11],[74,14],[26,13],[60,16]];
+const frames = stations.flatMap(([km,t],s) => [0,1,2].map(i => ({s,km,t:t+i,id:s*3+i})));
+const ids = frames.map(f=>f.id);
+let seed=42;
+for(let i=ids.length-1;i>0;i--){
+  seed=(1664525*seed+1013904223)>>>0;
+  const j=Math.floor((i+1)*seed/4294967296);
+  [ids[i],ids[j]]=[ids[j],ids[i]];
+}
+let mode=0;
+function evaluate(strategy,gap,radius){
+  const val=frames.filter(f=>strategy===0 ? ids.slice(0,6).includes(f.id) : f.s>=6);
+  const first=Math.min(...val.map(f=>f.t));
+  const rows=frames.map(f=>{
+    const shared=val.some(v=>v.s===f.s);
+    const late=f.t+gap>=first;
+    const near=val.some(v=>Math.abs(v.km-f.km)<radius);
+    const kind=val.includes(f) ? "val" :
+      ((strategy>=2 && late)||(strategy>=3 && near)) ? "drop" : "train";
+    return {...f,kind,shared,late,near};
+  });
+  const train=rows.filter(f=>f.kind==="train");
+  const shared=new Set(train.filter(f=>f.shared).map(f=>f.s)).size;
+  const late=train.filter(f=>f.late).length;
+  const near=train.filter(f=>f.near).length;
+  const verdict=!train.length ? "EMPTY" : shared+late+near ? "FAIL" : "PASS";
+  return {val,rows,train,first,shared,late,near,verdict};
+}
+function render(){
+  const gap=Number($("gap").value),radius=Number($("radius").value);
+  const {val,rows,train,first,shared,late,near,verdict}=evaluate(mode,gap,radius);
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",i===mode));
+  $("gapText").textContent=gap+" h";
+  $("radiusText").textContent=radius+" km";
+  $("tr").textContent=train.length;
+  $("va").textContent=val.length;
+  $("drop").textContent=24-train.length-val.length;
+  $("verdict").textContent=verdict;
+  $("verdict").className=verdict==="PASS"?"pass":"fail";
+  $("checks").innerHTML=[["共享站点",shared,"站"],["时间冲突",late,"帧"],["空间冲突",near,"帧"]]
+    .map(([label,n,u],i)=>`<div>${label}<b class="${n?"fail":"pass"}">${!train.length || (i===2&&!radius) ? "SKIP" : n ? n+" "+u+" · FAIL" : "PASS"}</b></div>`).join("");
+  $("hint").textContent=!train.length ? "没有可训练的帧。请缩短间隔或缩小半径，空训练集无法通过审计。" : [
+    "同一个站点的画面同时进入两侧，模型可能只记住了背景。切换到分组切分，看看还会遇到什么问题。",
+    "留出整个站点，消除了实体重叠。但训练帧仍可能来自未来或相邻站点。",
+    "只保留足够早的画面。试着加上空间隔离，观察临近站点的训练帧。",
+    "时间和距离过滤同时生效。把半径调到 3 km 再调到 4 km，观察距 G 恰好 3 km 的 C 站。"
+  ][mode];
+  $("detail").textContent=`首帧验证在 ${first} h，训练时刻须 < ${first-gap} h。同一帧可触发多项冲突。`;
+  const x=t=>66+t*32, pos=km=>66+7.4*km;
+  const text=(x,y,s,anchor="middle")=>`<text x="${x}" y="${y}" font-size="14" fill="#405967" text-anchor="${anchor}">${s}</text>`;
+  let start=x(Math.max(0,first-gap));
+  let svg=`<rect x="${start}" width="${660-start}" y="28" height="249" rx="6" fill="#fff0dc"/>`;
+  for(let t=0;t<=18;t+=2) svg+=text(x(t),17,t+"h")+`<path d="M${x(t)} 28v249" stroke="#dbe3e6"/>`;
+  stations.forEach(([km],s)=>{
+    const y=45+30*s;
+    svg+=text(26,y+5,"ABCDEFGH"[s])+`<path d="M48 ${y}H660" stroke="#dbe3e6"/>`;
+  });
+  svg+=`<path d="M${x(first)} 28v249" stroke="#2854a3" stroke-dasharray="5 4"/>`;
+  rows.forEach(({kind,s,t,shared,late,near})=>{
+    svg+=`<g transform="translate(${x(t)} ${45+s*30})">`;
+    if(kind==="train" && (shared||late||near)) svg+='<circle r="11" stroke-width="2" fill="none" stroke="#ba402b"/>';
+    svg+=kind==="val"?'<path d="M0 -9L9 0 0 9 -9 0Z" fill="#2854a3"/>':kind==="drop"?'<path d="M-5 -5L5 5M-5 5L5 -5" stroke="#84949e" stroke-width="2.5"/>':'<circle r="6.5" fill="#086755"/>';
+    svg+="</g>";
+  });
+  svg+=text(12,305,"空间位置 · km","start");
+  for (const km of new Set(val.map(f=>f.km))){
+    const left=pos(Math.max(0,km-radius)),right=pos(Math.min(80,km+radius));
+    svg+=`<rect x="${left}" y="315" width="${right-left}" height="32" rx="6" fill="#d8e6ff"/>`;
+  }
+  svg+='<path d="M66 331H658" stroke="#9dafba"/>';
+  stations.forEach(([km],s)=>{
+    const color=val.some(v=>v.s===s)?"#2854a3":train.some(f=>f.s===s)?"#086755":"#84949e";
+    svg+=`<circle cx="${pos(km)}" cy="331" r="10" fill="${color}"/><text x="${pos(km)}" y="335" font-size="12" text-anchor="middle" fill="white">${"ABCDEFGH"[s]}</text>`+text(pos(km),364,km);
+  });
+  $("plot").innerHTML=svg;
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;render()});
+$("gap").oninput=$("radius").oninput=render;
+$("reset").onclick=()=>{mode=0;$("gap").value=2;$("radius").value=10;render()};
+render();
+</script>
+</html>

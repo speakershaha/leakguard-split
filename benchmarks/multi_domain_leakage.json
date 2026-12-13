@@ -1,0 +1,39 @@
+{
+  "mode": "local",
+  "voice": {
+    "rows": 195,
+    "groups": 32,
+    "random": {
+      "exposed": 195,
+      "removed_train_assignments": 0
+    },
+    "isolated": {
+      "exposed": 0,
+      "removed_train_assignments": 0
+    }
+  },
+  "stations": {
+    "rows": 1371,
+    "groups": 1371,
+    "random": {
+      "exposed": 509,
+      "removed_train_assignments": 0
+    },
+    "isolated": {
+      "exposed": 0,
+      "removed_train_assignments": 801
+    }
+  },
+  "bursts": {
+    "rows": 816,
+    "groups": 272,
+    "random": {
+      "exposed": 768,
+      "removed_train_assignments": 0
+    },
+    "isolated": {
+      "exposed": 0,
+      "removed_train_assignments": 0
+    }
+  }
+}

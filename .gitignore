@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.coverage*
+.pytest_cache/
+.ruff_cache/
+.tmp/
+audit-out/
+htmlcov/
+coverage.xml
+.env
+.DS_Store
+Thumbs.db
+
+# Local handoff notes
+/LINE_G_SUMMARY_CN.md
+/WAVE2_LEAKGUARD_SUMMARY_CN.md

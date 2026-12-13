@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leakguard-split"
+version = "0.2.0"
+description = "Group-disjoint, forward-in-time, spatially buffered cross-validation and offline split audits"
+readme = "README.md"
+authors = [{name = "leakguard-split contributors"}]
+keywords = ["cross-validation", "data-leakage", "scikit-learn", "time-series", "spatial", "group-split"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis"
+]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24", "scikit-learn>=1.4"]
+
+[project.scripts]
+leakguard = "leakguard_split.__main__:main"
+
+[project.optional-dependencies]
+image = ["Pillow>=10"]
+test = ["Pillow>=10", "pytest>=8", "pytest-cov>=5", "ruff>=0.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 96
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

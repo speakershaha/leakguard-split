@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use leakguard-split in your research, please cite this software."
+type: software
+title: "leakguard-split"
+authors:
+  - name: "leakguard-split contributors"
+version: "0.2.0"
+abstract: "Group-disjoint, forward-in-time, spatially buffered cross-validation and offline split audits."
+license: MIT
+keywords:
+  - cross-validation
+  - data-leakage
+  - scikit-learn
+  - time-series
+  - spatial
+  - group-split

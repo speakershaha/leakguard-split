@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "status": "FAIL",
+  "exit_code": 1,
+  "n_train": 4,
+  "n_val": 2,
+  "checks": [
+    {
+      "name": "Rows",
+      "status": "PASS",
+      "detail": "0 indices on both sides",
+      "metrics": {
+        "overlap": 0,
+        "examples": []
+      }
+    },
+    {
+      "name": "Groups",
+      "status": "FAIL",
+      "detail": "1 shared groups, 1 validation rows affected",
+      "metrics": {
+        "shared_groups": 1,
+        "exposed_rows": 1,
+        "examples": [
+          4
+        ]
+      }
+    },
+    {
+      "name": "Time",
+      "status": "FAIL",
+      "detail": "2 train windows violate gap 3 input units, 1 start at/after validation",
+      "metrics": {
+        "violations": 2,
+        "nonpast_starts": 1,
+        "gap": 3,
+        "unit": "input units",
+        "examples": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Space",
+      "status": "FAIL",
+      "detail": "2 train rows inside 0.5 km, nearest 0 km",
+      "metrics": {
+        "violations": 2,
+        "nearest_km": 0.0,
+        "min_spatial_km": 0.5,
+        "examples": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "Duplicates",
+      "status": "FAIL",
+      "detail": "1 matching pairs (cosine, cutoff 0.999)",
+      "metrics": {
+        "pairs": 1,
+        "method": "cosine",
+        "threshold": 0.999,
+        "examples": [
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Class balance",
+      "status": "WARN",
+      "detail": "Total variation 75.00%, limit 10.00%",
+      "metrics": {
+        "total_variation": 0.75,
+        "max_prior_shift": 0.1
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+site_id,time,lat,lon,label,split
+north,1,48.00,2.0,empty,train
+north,2,48.00,2.0,animal,train
+south,3,48.17,2.0,empty,train
+south,4,48.17,2.0,animal,train
+east,7,48.30,2.0,animal,val
+east,8,48.30,2.0,animal,val
